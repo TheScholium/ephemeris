@@ -8,7 +8,7 @@
 
 import {
   addDays, addMonths, daysInMonth, dayNum, diffDays, fromDayNum, parseISO, toISO, weekday,
-  WEEKDAY_NAMES, type ISODate,
+  type ISODate,
 } from "./dates";
 import { WEEKDAYS, type Recurrence, type Task, type Weekday } from "./types";
 
@@ -259,5 +259,3 @@ export function describeRule(rule: Recurrence): string {
   if (rule.count) s += `, ${rule.count} times`;
   return s;
 }
-
-export const weekdayName = (w: Weekday) => WEEKDAY_NAMES[wdIndex(w)];

@@ -59,9 +59,6 @@ export function startOfWeek(s: ISODate, weekStart = 1): ISODate {
   return addDays(s, -((wd - weekStart + 7) % 7));
 }
 
-export const minDate = (a?: ISODate | null, b?: ISODate | null) =>
-  !a ? b ?? null : !b ? a : a < b ? a : b;
-
 // ---------- times ----------
 
 export function parseHM(t: HHMM): number {
@@ -71,9 +68,6 @@ export function parseHM(t: HHMM): number {
 export function fmtHM(mins: number): HHMM {
   const m = ((mins % 1440) + 1440) % 1440;
   return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
-}
-export function isHHMM(t: unknown): t is HHMM {
-  return typeof t === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
 }
 
 // ---------- time zones ----------

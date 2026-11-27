@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { ComponentChildren, JSX } from "preact";
 import {
-  completeTask, describeRule, diffDays, fmtDuration, fmtTime12, isOpen, relDate, reopenTask, subtasksOf,
-  tagCounts, deleteTask, restoreTask, type ISODate, type Project, type Task,
+  completeTask, describeRule, diffDays, fmtDuration, fmtTime12, relDate, reopenTask, subtasksOf,
+  tagCounts, bulkDelete, deleteTask, restoreTask, type ISODate, type Project, type Task,
 } from "@ephemeris/core";
 import { Icon } from "./icons";
 import { openTask, selectMode, selection, showToast, store, today, toggleSelect, useAtom } from "../state";
@@ -53,7 +53,7 @@ export function completeWithUndo(t: Task) {
 }
 
 export function deleteWithUndo(ids: string[]) {
-  store.batch(() => ids.forEach((id) => deleteTask(store, id)));
+  bulkDelete(store, ids);
   showToast(ids.length === 1 ? "Deleted" : `Deleted ${ids.length} tasks`, () =>
     store.batch(() => ids.forEach((id) => {
       restoreTask(store, id);
@@ -367,8 +367,6 @@ export function LoadRule({ minutes, done = 0, capacity }: { minutes: number; don
     </div>
   );
 }
-
-export const openCount = () => store.tasks.filter(isOpen).length;
 
 export function Empty({ children }: { children: ComponentChildren }): JSX.Element {
   return <div class="empty">{children}</div>;

@@ -239,12 +239,6 @@ export function streak(h: Habit, today: ISODate, weekStart = 1): Streak {
 const unitOf = (s: HabitSchedule): Streak["unit"] =>
   s.type === "week" ? "week" : s.type === "month" ? "month" : s.type === "interval" ? "time" : "day";
 
-export function streakLabel(st: Streak): string {
-  const u = st.unit;
-  const n = st.current;
-  return `${n} ${u}${n === 1 ? "" : "s"}`;
-}
-
 // ---------- statistics ----------
 
 export interface HabitStats {

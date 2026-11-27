@@ -170,13 +170,5 @@ export interface Habit extends Base {
 }
 
 export type Rec = Task | Project | Space | Settings | Habit;
-export type Kind = Rec["kind"];
 
 export const SETTINGS_ID = "settings";
-
-/** Fields that carry clocks (everything the user can change). */
-export const TASK_FIELDS = [
-  "title", "notes", "status", "due", "dueTime", "planned", "plannedTime", "estimate",
-  "tags", "projectId", "spaceId", "parentId", "order", "links", "location", "attachments",
-  "reminders", "recurrence", "seriesId", "occurrence", "completedAt", "starred", "deleted",
-] as const;

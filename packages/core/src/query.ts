@@ -244,5 +244,3 @@ export const totalEstimate = (ts: Task[]) => ts.reduce((s, t) => s + (t.estimate
 
 /** Task is planned after its own deadline: a planning error worth flagging. */
 export const planAfterDue = (t: Task) => !!(t.planned && t.due && t.planned > t.due);
-
-export const daysLate = (t: Task, today: ISODate) => (t.due && t.due < today ? diffDays(today, t.due) : 0);
